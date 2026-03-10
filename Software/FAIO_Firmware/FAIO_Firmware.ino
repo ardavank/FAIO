@@ -62,6 +62,14 @@ int brailleButton32Enabled = 0;
 ///////////////////////////
 
 void pressKeyCode (uint8_t c) {
+  // Convert uppercase to lowercase for HID keycode calculation
+  if (c >= 'A' && c <= 'Z') {
+    c = c - 'A' + 'a';
+  }
+  // Only send valid lowercase letter keycodes
+  if (c < 'a' || c > 'z') {
+    return;
+  }
   ble.print(F("AT+BLEKEYBOARDCODE=00-00-"));
   uint8_t Code=c-'a'+4;
   if (Code<0x10)ble.print("0");
